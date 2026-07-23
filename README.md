@@ -1,66 +1,54 @@
-# ByteScope Ultimate
+# ByteScope Ultimate v5.0
 
-## Advanced Static Malware Intelligence Platform
+Professional defensive static malware-triage application by **Faiz Ali**.
 
-ByteScope Ultimate is a professional static malware analysis and threat intelligence platform developed in Python.
+## Advanced features
 
-The tool safely analyzes suspicious files without executing them and provides detailed forensic and cybersecurity insights.
+- YARA rule support
+- VirusTotal API v3 hash reputation lookup
+- MITRE ATT&CK heuristic mapping
+- PE import-table analysis
+- Digital-signature verification through `osslsigncode`
+- Packer/protector detection
+- Suspicious PE-section analysis
+- IOC extraction
+- ZIP archive inspection
+- EICAR test signature detection
+- PDF, JSON, and TXT reports
 
----
+## Accuracy notice
 
-## Features
+No malware scanner can accurately classify every possible file. ByteScope combines multiple static signals and reputation data, but final conclusions still require several antivirus engines, sandboxing, reverse engineering, and forensic context.
 
-- Static Malware Analysis
-- SHA-256, SHA-1 and MD5 Hashing
-- VirusTotal Hash Reputation
-- IOC Extraction
-- PE Header Analysis
-- PE Import Analysis
-- Digital Signature Detection
-- Entropy Analysis
-- Archive Inspection
-- MITRE ATT&CK Mapping
-- Risk Scoring
-- Confidence Score
-- Executive Summary Dashboard
+## Install on Kali/Debian
 
----
+```bash
+sudo apt update
+sudo apt install python3 python3-tk python3-reportlab osslsigncode -y
+python3 -m pip install --user pefile yara-python
+```
 
-## Technologies Used
+On externally managed Python installations, use a virtual environment:
 
-- Python 3
-- Tkinter
-- pefile
-- requests
-- hashlib
-- yara-python
-- zipfile
+```bash
+python3 -m venv .venv
+source .venv/bin/activate
+pip install -r requirements.txt
+```
 
----
+## Run
 
-## How It Works
+```bash
+python3 app.py
+```
 
-1. Select a suspicious file.
-2. Click **Run Advanced Scan**.
-3. ByteScope performs static analysis.
-4. The tool extracts Indicators of Compromise (IOCs).
-5. VirusTotal reputation is checked.
-6. PE structure is analyzed.
-7. MITRE ATT&CK techniques are mapped.
-8. A final confidence score and verdict are generated.
+Open **Settings** inside the application to add:
 
----
+- Your VirusTotal API key
+- The YARA rules folder (the included `rules` folder is selected by default)
 
-## Disclaimer
-
-ByteScope Ultimate is intended for educational, research, malware analysis, and digital forensics purposes only.
-
-It does not execute suspicious files.
-
----
+VirusTotal integration performs **hash lookup only**. ByteScope does not upload the selected file.
 
 ## Author
 
-**Faiz Ali**
-
-Cybersecurity Researcher
+Faiz Ali
